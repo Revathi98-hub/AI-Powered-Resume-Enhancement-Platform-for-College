@@ -12,7 +12,7 @@ from extractor import extract_structured_data
 from ai_service import improve_text
 from generator import generate_resume
 
-app = FastAPI(title="AI Resume Enhancer MVP")
+app = FastAPI(title="Elevate Resume AI")
 
 app.add_middleware(
     CORSMiddleware,

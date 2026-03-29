@@ -8,26 +8,26 @@ import EditorComponent from './EditorComponent';
 import ResultComponent from './ResultComponent';
 
 const features = [
-    { icon: <Bot className="w-8 h-8 text-indigo-500"/>, title: "AI Content Enhancement", desc: "Our models professionally rewrite weak bullet points, correct grammar, and inject strong action verbs instantly without hallucinations." },
-    { icon: <AlertCircle className="w-8 h-8 text-orange-500"/>, title: "ATS Keyword Analysis", desc: "Algorithms analyze your content explicitly against industry standards to instantly identify and list missing ATS keywords you need to add." },
-    { icon: <Zap className="w-8 h-8 text-yellow-500"/>, title: "Real Resume Scoring", desc: "Evaluates your initial draft and generates an authentic ATS compatibility score out of 100 based on quantifiable metrics and strict structure." },
-    { icon: <Layout className="w-8 h-8 text-blue-500"/>, title: "Multiple Stylings", desc: "Seamlessly switch between 'Classic Professional' or 'Modern Clean' layout rendering engines before exporting your final PDF." },
-    { icon: <Briefcase className="w-8 h-8 text-cyan-500"/>, title: "Job Recommendations", desc: "The AI acts as a career coach, reading your specific technical proficiencies and explicitly recommending relevant industry job titles." },
-    { icon: <Mail className="w-8 h-8 text-teal-500"/>, title: "Cover Letter Generator", desc: "Push a single button to generate and download a thoroughly tailored 3-paragraph entry-level cover letter based entirely on your resume data." },
-    { icon: <Edit3 className="w-8 h-8 text-purple-500"/>, title: "In-Browser Editor", desc: "Retain complete control. Our built-in JSON editor dashboard lets you manually tweak the AI's output before rendering the document." },
-    { icon: <ShieldCheck className="w-8 h-8 text-green-500"/>, title: "Locally Secure", desc: "Resumes are temporarily parsed in-memory and instantly destroyed. We never harvest your professional career data for ad-targeting." },
-    { icon: <DownloadCloud className="w-8 h-8 text-pink-500"/>, title: "Dual Format Export", desc: "Download your newly polished resume directly as a high-quality PDF or an editable Microsoft Word DOCX document." }
+    { icon: <Bot className="w-8 h-8 text-indigo-500" />, title: "AI Content Enhancement", desc: "Our models professionally rewrite weak bullet points, correct grammar, and inject strong action verbs instantly without hallucinations." },
+    { icon: <AlertCircle className="w-8 h-8 text-orange-500" />, title: "ATS Keyword Analysis", desc: "Algorithms analyze your content explicitly against industry standards to instantly identify and list missing ATS keywords you need to add." },
+    { icon: <Zap className="w-8 h-8 text-yellow-500" />, title: "Real Resume Scoring", desc: "Evaluates your initial draft and generates an authentic ATS compatibility score out of 100 based on quantifiable metrics and strict structure." },
+    { icon: <Layout className="w-8 h-8 text-blue-500" />, title: "Multiple Stylings", desc: "Seamlessly switch between 'Classic Professional' or 'Modern Clean' layout rendering engines before exporting your final PDF." },
+    { icon: <Briefcase className="w-8 h-8 text-cyan-500" />, title: "Job Recommendations", desc: "The AI acts as a career coach, reading your specific technical proficiencies and explicitly recommending relevant industry job titles." },
+    { icon: <Mail className="w-8 h-8 text-teal-500" />, title: "Cover Letter Generator", desc: "Push a single button to generate and download a thoroughly tailored 3-paragraph entry-level cover letter based entirely on your resume data." },
+    { icon: <Edit3 className="w-8 h-8 text-purple-500" />, title: "In-Browser Editor", desc: "Retain complete control. Our built-in JSON editor dashboard lets you manually tweak the AI's output before rendering the document." },
+    { icon: <ShieldCheck className="w-8 h-8 text-green-500" />, title: "Locally Secure", desc: "Resumes are temporarily parsed in-memory and instantly destroyed. We never harvest your professional career data for ad-targeting." },
+    { icon: <DownloadCloud className="w-8 h-8 text-pink-500" />, title: "Dual Format Export", desc: "Download your newly polished resume directly as a high-quality PDF or an editable Microsoft Word DOCX document." }
 ];
 
 const howItWorksSteps = [
-    { step: 1, title: "Upload Your Existing Resume", desc: "Start by dropping your current PDF or DOCX file into our secure portal. Don't worry if it's messy or poorly formatted—our parsers will read everything.", icon: <UploadCloud className="w-10 h-10 text-indigo-500"/> },
-    { step: 2, title: "AI Analysis & Rewriting", desc: "OpenAI structurally rewrites your bullet points, identifies missing ATS keywords, generates an initial ATS score, and suggests tailored job titles.", icon: <Bot className="w-10 h-10 text-purple-500"/> },
-    { step: 3, title: "Review & Tweak", desc: "You're presented with an advanced, developer-style interface where you can review the AI's new structured JSON data and make final manual edits.", icon: <Edit3 className="w-10 h-10 text-teal-500"/> },
-    { step: 4, title: "The Results Dashboard", desc: "Review your AI metrics, generate an instant cover letter, toggle between classic vs modern template styles, and download your final PDF/DOCX!", icon: <DownloadCloud className="w-10 h-10 text-green-500"/> }
+    { step: 1, title: "Upload Your Existing Resume", desc: "Start by dropping your current PDF or DOCX file into our secure portal. Don't worry if it's messy or poorly formatted—our parsers will read everything.", icon: <UploadCloud className="w-10 h-10 text-indigo-500" /> },
+    { step: 2, title: "AI Analysis & Rewriting", desc: "OpenAI structurally rewrites your bullet points, identifies missing ATS keywords, generates an initial ATS score, and suggests tailored job titles.", icon: <Bot className="w-10 h-10 text-purple-500" /> },
+    { step: 3, title: "Review & Tweak", desc: "You're presented with an advanced, developer-style interface where you can review the AI's new structured JSON data and make final manual edits.", icon: <Edit3 className="w-10 h-10 text-teal-500" /> },
+    { step: 4, title: "The Results Dashboard", desc: "Review your AI metrics, generate an instant cover letter, toggle between classic vs modern template styles, and download your final PDF/DOCX!", icon: <DownloadCloud className="w-10 h-10 text-green-500" /> }
 ];
 
 function App() {
-    const [page, setPage] = useState('home'); 
+    const [page, setPage] = useState('home');
     const [step, setStep] = useState(1);
     const [globalError, setGlobalError] = useState('');
     const [improvedTextData, setImprovedTextData] = useState(null);
@@ -36,16 +36,16 @@ function App() {
     const processResume = async (file) => {
         try {
             setStep(2);
-            
+
             const uploadRes = await uploadResume(file);
             const { structured_data } = uploadRes;
-            
+
             const enhanceRes = await enhanceResume(structured_data);
             const { improved_text, original_score, new_score } = enhanceRes;
-            
+
             setImprovedTextData(improved_text);
             setScoreData({ original: original_score, new: new_score });
-            
+
             setTimeout(() => setStep(3), 1000);
         } catch (error) {
             setGlobalError(error.message || "An unexpected error occurred.");
@@ -56,7 +56,7 @@ function App() {
     const handleSaveEditor = (finalJSON) => {
         setImprovedTextData(finalJSON);
         setStep(4);
-    };    const handleGenerateFile = async (format, style) => {
+    }; const handleGenerateFile = async (format, style) => {
         return await generateResume(improvedTextData, format, style);
     };
 
@@ -74,20 +74,20 @@ function App() {
                     <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
                         <Sparkles className="w-5 h-5 text-white" />
                     </div>
-                    <span className="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-700 tracking-tight">Antigravity Resume AI</span>
+                    <span className="text-xl md:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-700 tracking-tight">Eleviq</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-8 text-sm font-bold text-gray-500">
                     <button onClick={() => setPage('howitworks')} className={`transition ${page === 'howitworks' ? 'text-indigo-600' : 'hover:text-indigo-600'}`}>How it Works</button>
                     <button onClick={() => setPage('features')} className={`transition ${page === 'features' ? 'text-indigo-600' : 'hover:text-indigo-600'}`}>Features</button>
                     <div className="flex items-center gap-1 text-green-600 bg-green-50 px-3 py-1.5 rounded-full border border-green-100 shadow-sm cursor-default">
-                        <ShieldCheck className="w-4 h-4"/> 100% Private
+                        <ShieldCheck className="w-4 h-4" /> 100% Private
                     </div>
                 </div>
             </nav>
 
             <main className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-12 pb-24 min-h-[80vh]">
                 <AnimatePresence mode="wait">
-                    
+
                     {/* FEATURES PAGE */}
                     {page === 'features' && (
                         <motion.div key="features" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="pt-8">
@@ -158,7 +158,7 @@ function App() {
                                     <div className="max-w-xl relative z-20">
                                         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
                                             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 blur-backdrop border border-white backdrop-blur shadow-sm mb-6 text-sm font-bold text-indigo-800"><Star className="w-4 h-4 text-orange-400 fill-orange-400" /> Rated #1 by College Grads</div>
-                                            <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-tight mb-6 tracking-tight">Make your resume <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Unstoppable.</span></h1>
+                                            <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-tight mb-6 tracking-tight">Make your resume <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Unstoppable.</span></h1>
                                             <p className="text-xl text-gray-500 font-medium mb-10 leading-relaxed max-w-lg">Instantly reconstruct your layout, score your ATS impact, and let AI authentically rewrite your bullet points.</p>
                                         </motion.div>
                                         <UploadComponent onUploadSuccess={processResume} setGlobalError={setGlobalError} />
@@ -173,7 +173,7 @@ function App() {
                                                 <div key={i} className="mb-6"><div className="w-24 h-3 bg-gray-200 rounded-full mb-3"></div><div className="w-full h-2 bg-gray-100 rounded-full mb-2"></div><div className="w-full h-2 bg-gray-100 rounded-full mb-2"></div><div className="w-4/5 h-2 bg-gray-100 rounded-full"></div></div>
                                             ))}
                                             <motion.div animate={{ z: [20, 40, 20] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} className="absolute -right-12 top-1/4 bg-white/90 backdrop-blur-xl p-4 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.12)] border border-white flex items-center gap-3" style={{ transform: 'translateZ(50px)' }}>
-                                                <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-lg"><Bot className="w-6 h-6 text-white"/></div>
+                                                <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-lg"><Bot className="w-6 h-6 text-white" /></div>
                                                 <div><div className="text-xs font-bold text-gray-400 uppercase">Status</div><div className="text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">ATS Optimized</div></div>
                                             </motion.div>
                                         </motion.div>
@@ -192,12 +192,12 @@ function App() {
                             {step === 4 && (
                                 <motion.div key="result" className="flex justify-center min-h-[60vh] items-center z-20 w-full mb-24">
                                     <div className="w-full max-w-4xl">
-                                        <ResultComponent 
+                                        <ResultComponent
                                             originalScore={scoreData.original}
                                             newScore={scoreData.new}
                                             enhancedData={improvedTextData}
-                                            generateFileCb={handleGenerateFile} 
-                                            restart={() => { setStep(1); setImprovedTextData(null); setScoreData({original:0, new:0}); setGlobalError(''); }} 
+                                            generateFileCb={handleGenerateFile}
+                                            restart={() => { setStep(1); setImprovedTextData(null); setScoreData({ original: 0, new: 0 }); setGlobalError(''); }}
                                             goToEdit={() => setStep(3)}
                                         />
                                     </div>
