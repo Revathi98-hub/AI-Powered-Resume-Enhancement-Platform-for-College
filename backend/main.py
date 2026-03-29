@@ -17,7 +17,7 @@ app = FastAPI(title="AI Resume Enhancer MVP")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -57,6 +57,7 @@ async def upload_resume(file: UploadFile = File(...)):
     file_size = file.file.tell()
     file.file.seek(0)
     
+    MAX_FILE_SIZE = 5 * 1024 * 1024
     if file_size > MAX_FILE_SIZE:
         raise HTTPException(status_code=400, detail="File too large. Maximum allowed size is 5MB.")
     
